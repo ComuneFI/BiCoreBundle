@@ -12,23 +12,14 @@ use Twig\Environment as TwigEnvironment;
 use Twig\TwigFunction;
 use function count;
 
-class MenuExtension extends AbstractExtension
+class MenuExtension
 {
 
     public function __construct(protected EntityManagerInterface $em, protected UrlGeneratorInterface $urlgenerator, protected TokenStorageInterface $user, protected string $rootpath)
     {
     }
 
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('generamenu', $this->generamenu(...), [
-                'needs_environment' => true,
-                'is_safe' => ['html'],
-                    ]),
-        ];
-    }
-
+    #[\Twig\Attribute\AsTwigFunction(name: 'generamenu', needsEnvironment: true, isSafe: ['html'])]
     public function generamenu(TwigEnvironment $environment): string
     {
         /** @phpstan-ignore-next-line */

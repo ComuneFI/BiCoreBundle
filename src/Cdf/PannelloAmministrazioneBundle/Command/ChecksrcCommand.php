@@ -13,15 +13,11 @@ use Cdf\PannelloAmministrazioneBundle\Utils\ProjectPath;
 /**
  * @codeCoverageIgnore
  */
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:checksrc', description: 'Controlla i sorgenti')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:checksrc', description: 'Controlla i sorgenti', help: <<<'TXT'
+Usa phpcs, phpmd, ecc per controllare il codice in src
+TXT)]
 class ChecksrcCommand extends Command
 {
-    protected function configure() : void
-    {
-        $this
-                ->setHelp('Usa phpcs, phpmd, ecc per controllare il codice in src');
-    }
-
     public function __construct(private readonly ProjectPath $apppaths)
     {
         // you *must* call the parent constructor

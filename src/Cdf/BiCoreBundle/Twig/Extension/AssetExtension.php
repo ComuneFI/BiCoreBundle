@@ -7,17 +7,13 @@ namespace Cdf\BiCoreBundle\Twig\Extension;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-class AssetExtension extends AbstractExtension
+class AssetExtension
 {
     public function __construct(private readonly string $projectpath)
     {
     }
 
-    public function getFunctions(): array
-    {
-        return [new TwigFunction('asset_exists', $this->assetExists(...), ['is_safe' => ['html']])];
-    }
-
+    #[\Twig\Attribute\AsTwigFunction(name: 'asset_exists', isSafe: ['html'])]
     public function assetExists(string $path): bool
     {
         $publicRoot = realpath($this->projectpath . '/public/') . DIRECTORY_SEPARATOR;

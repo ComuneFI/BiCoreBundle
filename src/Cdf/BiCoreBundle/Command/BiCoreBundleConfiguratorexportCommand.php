@@ -11,17 +11,13 @@ use Doctrine\ORM\EntityManagerInterface;
 use Cdf\BiCoreBundle\Utils\Entity\BiCoreSystemTablesUtils;
 use Cdf\BiCoreBundle\Utils\Entity\EntityUtils;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:configuratorexport', description: 'Esporta configurazione per BiCore')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:configuratorexport', description: 'Esporta configurazione per BiCore', help: <<<'TXT'
+Esporta la configurazione di bi
+TXT)]
 class BiCoreBundleConfiguratorexportCommand extends Command
 {
     private array $entities = [];
     private ?\Symfony\Component\Console\Output\OutputInterface $output = null;
-
-    protected function configure(): void
-    {
-        $this
-                ->setHelp('Esporta la configurazione di bi');
-    }
 
     public function __construct(private readonly EntityManagerInterface $em, private readonly EntityUtils $entityutility, private readonly BiCoreSystemTablesUtils $systementity)
     {

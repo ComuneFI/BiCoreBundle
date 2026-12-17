@@ -8,14 +8,15 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:droptables', description: 'Eliminazione di tutte le tabelle bicorebundle')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:droptables', description: 'Eliminazione di tutte le tabelle bicorebundle', help: <<<'TXT'
+ATTENZIONE, questo comando cancellerà tutte le informazioni presenti nel database!!
+TXT)]
 class BiCoreBundleDroptablesCommand extends Command
 {
 
     protected function configure(): void
     {
         $this
-                ->setHelp('ATTENZIONE, questo comando cancellerà tutte le informazioni presenti nel database!!')
                 ->addOption('force', null, InputOption::VALUE_NONE, 'Se non impostato, il comando non avrà effetto');
     }
 

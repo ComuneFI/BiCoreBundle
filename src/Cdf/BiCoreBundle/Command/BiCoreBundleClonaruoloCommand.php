@@ -9,14 +9,15 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Exception;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:clonaruolo', description: 'Clona i permessi di un ruolo esistente su un nuovo ruolo')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:clonaruolo', description: 'Clona i permessi di un ruolo esistente su un nuovo ruolo', help: <<<'TXT'
+Specificare come parametri il nome del ruolo da clonare e quello nuovo
+TXT)]
 class BiCoreBundleClonaruoloCommand extends Command
 {
 
     protected function configure(): void
     {
         $this
-                ->setHelp('Specificare come parametri il nome del ruolo da clonare e quello nuovo')
                 ->addArgument('ruoloesistente', InputArgument::REQUIRED, 'Ruolo esistente')
                 ->addArgument('nuovoruolo', InputArgument::REQUIRED, 'Nuovo ruolo')
         ;

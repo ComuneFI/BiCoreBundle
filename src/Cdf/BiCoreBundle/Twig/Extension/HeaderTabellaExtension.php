@@ -5,22 +5,14 @@ namespace Cdf\BiCoreBundle\Twig\Extension;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-class HeaderTabellaExtension extends AbstractExtension
+class HeaderTabellaExtension
 {
 
-    /**
-     * {@inheritdoc}
-     */
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('sort_class', $this->sortClass(...)),
-        ];
-    }
     /**
      *
      * @param array<mixed> $modellocampo
      */
+    #[\Twig\Attribute\AsTwigFunction(name: 'sort_class')]
     public function sortClass(string $colonneordinamento, array $modellocampo): string
     {
         if (true === $modellocampo['association'] || true === $modellocampo['campoextra']) {
