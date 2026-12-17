@@ -9,20 +9,13 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-class MaintenanceListener implements EventSubscriberInterface
+class MaintenanceListener
 {
     public function __construct(private readonly string $lockFilePath)
     {
     }
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            // Registriamo l'ascolto sull'evento response del kernel
-            KernelEvents::RESPONSE => 'onKernelResponse',
-        ];
-    }
-
+    #[\Symfony\Component\EventDispatcher\Attribute\AsEventListener(event: KernelEvents::RESPONSE)]
     public function onKernelResponse(ResponseEvent $event): void
     {
         if (!file_exists($this->lockFilePath)) {

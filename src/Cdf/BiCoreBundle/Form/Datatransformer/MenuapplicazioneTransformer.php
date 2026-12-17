@@ -20,7 +20,7 @@ class MenuapplicazioneTransformer implements DataTransformerInterface
      * @param  Menuapplicazione|null $menu
      * @return int|null
      */
-    public function reverseTransform($menu)
+    public function reverseTransform($menu): mixed
     {
         if (null === $menu) {
             return null;
@@ -36,7 +36,7 @@ class MenuapplicazioneTransformer implements DataTransformerInterface
      * @return Menuapplicazione|null
      * @throws TransformationFailedException if object (Menuapplicazione) is not found.
      */
-    public function transform($menuId)
+    public function transform($menuId): mixed
     {
         // no issue number? It's optional, so that's ok
         if (!$menuId) {

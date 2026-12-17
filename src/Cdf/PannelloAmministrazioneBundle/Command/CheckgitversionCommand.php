@@ -13,15 +13,11 @@ use Cdf\PannelloAmministrazioneBundle\Utils\ProjectPath;
 /**
  * @codeCoverageIgnore
  */
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:checkgitversion', description: 'Controllo versioni bundles')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:checkgitversion', description: 'Controllo versioni bundles', help: <<<'TXT'
+Controlla le versioni git dei bundles
+TXT)]
 class CheckgitversionCommand extends Command
 {
-    protected function configure() : void
-    {
-        $this
-                ->setHelp('Controlla le versioni git dei bundles');
-    }
-
     public function __construct(private readonly ProjectPath $projectpath)
     {
         // you *must* call the parent constructor

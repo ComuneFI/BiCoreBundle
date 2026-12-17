@@ -11,13 +11,14 @@ use Cdf\PannelloAmministrazioneBundle\Utils\ProjectPath;
 use Cdf\PannelloAmministrazioneBundle\Utils\GeneratorHelper;
 use Cdf\PannelloAmministrazioneBundle\Utils\Utility;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:generateormentities', description: 'Genera le entities partendo da un modello workbeanch mwb')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:generateormentities', description: 'Genera le entities partendo da un modello workbeanch mwb', help: <<<'TXT'
+Genera i file orm per le entities partendo da un modello workbeanch mwb, <br/>bi.mwb Fi/BiCoreBundle default<br/>
+TXT)]
 class GenerateOrmEntitiesCommand extends Command
 {
     protected function configure() : void
     {
         $this
-                ->setHelp('Genera i file orm per le entities partendo da un modello workbeanch mwb, <br/>bi.mwb Fi/BiCoreBundle default<br/>')
                 ->addArgument('mwbfile', InputArgument::REQUIRED, 'Nome file mwb, bi.mwb')
         ;
     }

@@ -10,7 +10,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\ArrayInput;
 use Cdf\UserBundle\Util\UserManipulator;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:install', description: 'Installazione ambiente bi')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:install', description: 'Installazione ambiente bi', help: <<<'TXT'
+Crea il database, un utente amministratore e i dati di default
+TXT)]
 class BiCoreBundleInstallCommand extends Command
 {
 
@@ -19,7 +21,6 @@ class BiCoreBundleInstallCommand extends Command
     protected function configure(): void
     {
         $this
-                ->setHelp('Crea il database, un utente amministratore e i dati di default')
                 ->addArgument('admin', InputArgument::REQUIRED, 'Username per amministratore')
                 ->addArgument('adminpass', InputArgument::REQUIRED, 'Password per amministratore')
                 ->addArgument('adminemail', InputArgument::REQUIRED, 'Email per amministratore')

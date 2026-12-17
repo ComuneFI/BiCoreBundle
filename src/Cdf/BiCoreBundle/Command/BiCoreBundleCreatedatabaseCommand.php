@@ -8,19 +8,15 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\ArrayInput;
 use Doctrine\ORM\EntityManagerInterface;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:createdatabase', description: 'Creazione database bi')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:createdatabase', description: 'Creazione database bi', help: <<<'TXT'
+Creazione di un nuovo database di bi
+TXT)]
 class BiCoreBundleCreatedatabaseCommand extends Command
 {
     public function __construct(private readonly EntityManagerInterface $em)
     {
         // you *must* call the parent constructor
         parent::__construct();
-    }
-
-    protected function configure(): void
-    {
-        $this
-                ->setHelp('Creazione di un nuovo database di bi');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

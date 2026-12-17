@@ -6,19 +6,10 @@ use Cdf\BiCoreBundle\Utils\Entity\DoctrineFieldReader;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-class ObjectToTabellaExtension extends AbstractExtension
+class ObjectToTabellaExtension
 {
     public function __construct(private readonly string $tableprefix)
     {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('object2view', $this->object2View(...)),
-            new TwigFunction('field2object', $this->field2Object(...)),
-            new TwigFunction('joinfieldid', $this->joinFieldId(...)),
-        ];
     }
 
     /**
@@ -28,6 +19,7 @@ class ObjectToTabellaExtension extends AbstractExtension
      * @param array<mixed> $decodifiche
      * @return mixed|null
      */
+    #[\Twig\Attribute\AsTwigFunction(name: 'object2view')]
     public function object2View($object, ?string $type = null, $decodifiche = null)
     {
         $dfr = new DoctrineFieldReader($this->tableprefix);
@@ -42,6 +34,7 @@ class ObjectToTabellaExtension extends AbstractExtension
      * @param array<mixed> $decodifiche
      * @return mixed|null
      */
+    #[\Twig\Attribute\AsTwigFunction(name: 'field2object')]
     public function field2Object($fieldname, $object, $decodifiche = null)
     {
         $dfr = new DoctrineFieldReader($this->tableprefix);
@@ -54,6 +47,7 @@ class ObjectToTabellaExtension extends AbstractExtension
      * @param mixed $object
      * @return int|null
      */
+    #[\Twig\Attribute\AsTwigFunction(name: 'joinfieldid')]
     public function joinFieldId($object)
     {
         if ($object) {
