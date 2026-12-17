@@ -15,7 +15,9 @@ use Symfony\Component\Filesystem\Filesystem;
 use Cdf\BiCoreBundle\Utils\Command\ConfiguratorimportInsertTrait;
 use Cdf\BiCoreBundle\Utils\Command\ConfiguratorimportUpdateTrait;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:configuratorimport', description: 'Importa configurazione per BiCore')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:configuratorimport', description: 'Importa configurazione per BiCore', help: <<<'TXT'
+Importa la configurazione di bi da file fixtures.yml
+TXT)]
 class BiCoreBundleConfiguratorimportCommand extends Command
 {
     use ConfiguratorimportInsertTrait;
@@ -29,7 +31,6 @@ class BiCoreBundleConfiguratorimportCommand extends Command
     protected function configure(): void
     {
         $this
-                ->setHelp('Importa la configurazione di bi da file fixtures.yml')
                 ->addOption('forceupdate', null, InputOption::VALUE_NONE, 'Forza update di record con id già presente')
                 ->addOption('truncatetables', null, InputOption::VALUE_NONE, 'Esegue una truncate della tabelle')
                 ->addOption('verboso', null, InputOption::VALUE_NONE, 'Visualizza tutti i messaggi di importazione');

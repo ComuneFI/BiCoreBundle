@@ -10,46 +10,31 @@ use Twig\TwigFilter;
 use Twig\TwigFunction;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class UtilitaExtension extends AbstractExtension
+class UtilitaExtension
 {
     public function __construct(private readonly ParameterBagInterface $parameterBag)
     {
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('json_decode', $this->jsonDecode(...)),
-            new TwigFunction('parameter', $this->getParameter(...)),
-        ];
-    }
-
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('getparametrotabella', $this->getParametroTabella(...)),
-            new TwigFilter('larghezzacolonna', $this->getLarghezzacolonna(...)),
-        ];
-    }
-
+    #[\Twig\Attribute\AsTwigFunction(name: 'json_decode')]
     public function jsonDecode(string $string): mixed
     {
         return json_decode($string);
     }
 
+    #[\Twig\Attribute\AsTwigFunction(name: 'parameter')]
     public function getParameter(string $parameter): bool|string|int|float|\UnitEnum|array|null
     {
         return $this->parameterBag->get($parameter);
     }
 
+    #[\Twig\Attribute\AsTwigFilter(name: 'getparametrotabella')]
     public function getParametroTabella(string $parametro): string
     {
         return ParametriTabella::getParameter($parametro);
     }
 
+    #[\Twig\Attribute\AsTwigFilter(name: 'larghezzacolonna')]
     public function getLarghezzacolonna(?string $larghezza): string
     {
         if ($larghezza) {

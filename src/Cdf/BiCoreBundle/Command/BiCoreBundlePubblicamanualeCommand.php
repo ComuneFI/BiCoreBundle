@@ -11,15 +11,11 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:pubblicamanuale', description: 'Copia il manuale dalla cartella Doc alla cartella Web')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:pubblicamanuale', description: 'Copia il manuale dalla cartella Doc alla cartella Web', help: <<<'TXT'
+Estende la pubblicazione degli assets al manuale
+TXT)]
 class BiCoreBundlePubblicamanualeCommand extends Command
 {
-    protected function configure(): void
-    {
-        $this
-                ->setHelp('Estende la pubblicazione degli assets al manuale');
-    }
-
     public function __construct(private readonly string $projectdir, private readonly Filesystem $fs)
     {
         // you *must* call the parent constructor

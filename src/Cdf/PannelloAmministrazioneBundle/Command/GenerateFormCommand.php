@@ -21,7 +21,9 @@ use Cdf\BiCoreBundle\Utils\String\StringUtils;
 use Exception;
 use function count;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:generateformcrud', description: 'Genera le views per il crud')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'pannelloamministrazione:generateformcrud', description: 'Genera le views per il crud', help: <<<'TXT'
+Genera le views per il crud, <br/>bi.mwb AppBundle default [--schemaupdate]<br/>
+TXT)]
 class GenerateFormCommand extends Command
 {
 
@@ -35,7 +37,6 @@ class GenerateFormCommand extends Command
     protected function configure(): void
     {
         $this
-                ->setHelp('Genera le views per il crud, <br/>bi.mwb AppBundle default [--schemaupdate]<br/>')
                 ->addArgument('entityform', InputArgument::REQUIRED, 'Il nome entity del form da creare')
                 ->addOption('generatemplate', 't', InputOption::VALUE_OPTIONAL)
                 ->addOption('projectname', 'p', InputOption::VALUE_OPTIONAL)

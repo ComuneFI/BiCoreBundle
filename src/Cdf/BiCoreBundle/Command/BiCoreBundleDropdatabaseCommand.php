@@ -8,13 +8,14 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\ArrayInput;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:dropdatabase', description: 'Cancellazione database bicorebundle')]
+#[\Symfony\Component\Console\Attribute\AsCommand(name: 'bicorebundle:dropdatabase', description: 'Cancellazione database bicorebundle', help: <<<'TXT'
+Cancella il database e tutti i dati di bicorebundle
+TXT)]
 class BiCoreBundleDropdatabaseCommand extends Command
 {
     protected function configure(): void
     {
         $this
-                ->setHelp('Cancella il database e tutti i dati di bicorebundle')
                 ->addOption('force', null, InputOption::VALUE_NONE, 'Se non impostato, il comando non avrà effetto');
     }
 

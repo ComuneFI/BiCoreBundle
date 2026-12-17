@@ -42,9 +42,9 @@ class ArrayUtils
      * @param array<mixed> $array Array nel quale cercare
      * @param mixed $key Nome della chiave nella quale cercare $elem
      *
-     * @return mixed False se non trovato l'elemento, altrimenti il vettore con tutti gli indici
+     * @return false|array False se non trovato l'elemento, altrimenti il vettore con tutti gli indici
      */
-    public static function inMultiarrayTutti($elem, $array, $key)
+    public static function inMultiarrayTutti($elem, $array, $key): false|array
     {
         $trovato = [];
 
