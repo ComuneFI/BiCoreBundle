@@ -11,14 +11,10 @@ services:
     cdf.bicorebundle.twig.extension.asset:
         class: Cdf\BiCoreBundle\Twig\Extension\AssetExtension
         arguments: ['%kernel.project_dir%']
-        tags:
-            - { name: twig.extension }
 
     cdf.bicorebundle.twig.extension.menu:
         class: Cdf\BiCoreBundle\Twig\Extension\MenuExtension
         arguments: [ '@doctrine.orm.entity_manager', '@router', '@security.token_storage', '%kernel.project_dir%' ]
-        tags:
-            - { name: twig.extension }
 
     cdf.bicorebundle.twig.extension.objecttotabella:
         alias: Cdf\BiCoreBundle\Twig\Extension\ObjectToTabellaExtension
@@ -30,19 +26,11 @@ services:
         arguments:
             $tableprefix: "%bi_core.table_prefix%"
 
-        tags:
-            - { name: twig.extension }
-
     cdf.bicorebundle.twig.extension.utilita:
         class: Cdf\BiCoreBundle\Twig\Extension\UtilitaExtension
-        #arguments: ["@service_container"]
-        tags:
-          - { name: twig.extension }
 
     cdf.bicorebundle.twig.extension.headertabella:
         class: Cdf\BiCoreBundle\Twig\Extension\HeaderTabellaExtension
-        tags:
-          - { name: twig.extension }
 
     #Informazioni connessione database su Web Debug Toolbar
     cdf.bicorebundle.collector.databaseinfo:
