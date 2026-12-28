@@ -115,13 +115,14 @@ services:
         arguments:
             $tableprefix: "%bi_core.table_prefix%"
 
-    #subscriber per aggiungere un suffisso alle tabelle di bi
+    #subscriber per aggiungere un prefisso alle tabelle di bi
     cdf.bicorebundle.subscriber.tableprefix:
         class: Cdf\BiCoreBundle\Subscriber\TablePrefixSubscriber
         arguments:
             $tableprefix: "%bi_core.table_prefix%"
         tags:
-            - { name: doctrine.event_subscriber }
+            - { name: doctrine.event_listener, event: loadClassMetadata, priority: 10}
+            
 
     #subscriber per aggiungere uno schema alle tabelle di bi
     cdf.bicorebundle.subscriber.schemaprefix:
@@ -129,7 +130,7 @@ services:
         arguments:
             $schemaprefix: "%bi_core.table_schema%"
         tags:
-            - { name: doctrine.event_subscriber }
+            - { name: doctrine.event_listener, event: loadClassMetadata, priority: 0 }
 
     cdf.bicorebundle.utils.entity.doctrinefieldreader:
         alias: Cdf\BiCoreBundle\Utils\Entity\DoctrineFieldReader

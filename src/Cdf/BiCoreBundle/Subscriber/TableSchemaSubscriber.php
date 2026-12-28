@@ -3,18 +3,14 @@
 namespace Cdf\BiCoreBundle\Subscriber;
 
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
+use Doctrine\ORM\Mapping\ManyToManyOwningSideMapping;
 use Doctrine\ORM\Id\SequenceGenerator;
 
-class TableSchemaSubscriber implements \Doctrine\Common\EventSubscriber
+class TableSchemaSubscriber
 {
 
     public function __construct(private readonly string $schemaprefix)
     {
-    }
-
-    public function getSubscribedEvents(): array
-    {
-        return ['loadClassMetadata'];
     }
 
     public function loadClassMetadata(LoadClassMetadataEventArgs $args): void
@@ -24,12 +20,9 @@ class TableSchemaSubscriber implements \Doctrine\Common\EventSubscriber
             return;
         }
         $classMetadata->setPrimaryTable(['name' => $this->schemaprefix . '.' . $classMetadata->getTableName()]);
-        foreach ($classMetadata->getAssociationMappings() as $fieldName => $mapping) {
-            if (\Doctrine\ORM\Mapping\ClassMetadata::MANY_TO_MANY == $mapping['type'] &&
-                    isset($classMetadata->associationMappings[$fieldName]['joinTable']['name'])
-            ) {
-                $mappedTableName = $classMetadata->associationMappings[$fieldName]['joinTable']['name'];
-                $classMetadata->associationMappings[$fieldName]['joinTable']['name'] = $this->schemaprefix . '.' . $mappedTableName;
+        foreach ($classMetadata->associationMappings as $mapping) {
+            if ($mapping instanceof ManyToManyOwningSideMapping) {
+                $mapping->joinTable->name = $this->schemaprefix . '.' . $mapping->joinTable->name;
             }
         }
 
@@ -38,7 +31,7 @@ class TableSchemaSubscriber implements \Doctrine\Common\EventSubscriber
             $newDefinition['sequenceName'] = $this->schemaprefix . '.' . $newDefinition['sequenceName'];
 
             $classMetadata->setSequenceGeneratorDefinition($newDefinition);
-            $em = $args->getEntityManager();
+            $em = $args->getObjectManager();
             if (isset($classMetadata->idGenerator)) {
                 $sequenceGenerator = new SequenceGenerator(
                     $em->getConfiguration()->getQuoteStrategy()->getSequenceName(
