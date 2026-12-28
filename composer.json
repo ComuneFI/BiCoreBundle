@@ -55,7 +55,6 @@
     ],
     "require": {
         "php": "~8.3",
-        "composer/package-versions-deprecated": "^1.11",
         "comunedifirenze/doctrine2-exporter": "^3.0",
         "comunedifirenze/mysql-workbench-schema-exporter": "^3.0",
         "doctrine/doctrine-bundle": "^2.4",
@@ -131,7 +130,6 @@
     },
     "config": {
         "allow-plugins": {
-            "composer/package-versions-deprecated": true,
             "symfony/flex": true,
             "symfony/runtime": true
         },
