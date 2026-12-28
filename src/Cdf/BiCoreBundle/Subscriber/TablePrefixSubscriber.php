@@ -3,16 +3,12 @@
 namespace Cdf\BiCoreBundle\Subscriber;
 
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
+use Doctrine\ORM\Mapping\ManyToManyOwningSideMapping;
 
-class TablePrefixSubscriber implements \Doctrine\Common\EventSubscriber
+class TablePrefixSubscriber
 {
     public function __construct(private readonly string $tableprefix)
     {
-    }
-
-    public function getSubscribedEvents(): array
-    {
-        return ['loadClassMetadata'];
     }
 
     public function loadClassMetadata(LoadClassMetadataEventArgs $args): void
@@ -25,12 +21,9 @@ class TablePrefixSubscriber implements \Doctrine\Common\EventSubscriber
         if (str_contains($classMetadata->namespace, 'Cdf\BiCoreBundle')) {
             $tableprefix = $this->tableprefix;
             $classMetadata->setPrimaryTable(['name' => $tableprefix . $classMetadata->getTableName()]);
-            foreach ($classMetadata->getAssociationMappings() as $fieldName => $mapping) {
-                if (\Doctrine\ORM\Mapping\ClassMetadata::MANY_TO_MANY == $mapping['type'] &&
-                    isset($classMetadata->associationMappings[$fieldName]['joinTable']['name'])
-                ) {
-                    $mappedTableName = $classMetadata->associationMappings[$fieldName]['joinTable']['name'];
-                    $classMetadata->associationMappings[$fieldName]['joinTable']['name'] = $tableprefix . $mappedTableName;
+            foreach ($classMetadata->associationMappings as $mapping) {
+                if ($mapping instanceof ManyToManyOwningSideMapping) {
+                    $mapping->joinTable->name = $tableprefix . $mapping->joinTable->name;
                 }
             }
         }
